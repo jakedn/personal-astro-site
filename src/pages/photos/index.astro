@@ -1,0 +1,108 @@
+---
+import GalleryLayout from '../../layouts/GalleryLayout.astro';
+import { getCollection } from 'astro:content';
+
+const items = await getCollection('gallery');
+---
+
+<GalleryLayout title="Photo Gallery">
+  <main>
+    <header>
+      <h1>Photo Gallery</h1>
+    </header>
+
+    <div class="grid">
+      {items.map((item) => (
+        <a href={`/photos/${item.id}`} class="card">
+          <div class="card-img">
+            <img
+              src={item.data.image}
+              alt={item.data.title}
+              loading="lazy"
+            />
+          </div>
+          <div class="card-label">
+            <span>{item.data.title}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </main>
+</GalleryLayout>
+
+<style>
+  main {
+    padding: 1.25rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  header {
+    padding: 1.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+    font-weight: normal;
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 520px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 780px) {
+    .grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+
+  /* Touch press feedback — no hover effects */
+  .card:active {
+    opacity: 0.75;
+  }
+
+  .card-img {
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-label {
+    padding: 0.5rem 0.6rem 0.55rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .card-label span {
+    font-size: 0.78rem;
+    font-family: system-ui, sans-serif;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+  }
+</style>
